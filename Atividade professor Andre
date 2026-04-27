@@ -1,0 +1,28 @@
+class Pedido:
+    def _init_(self, valor):
+        self.valor = valor
+
+    @staticmethod
+    def calcular_desconto(valor):
+        if valor > 100:
+            return valor * 0.10
+        else:
+            return 0
+
+
+# Entrada de dados
+valor_pedido = float(input("Digite o valor do pedido: "))
+
+# Criando objeto
+pedido = Pedido(valor_pedido)
+
+# Calculando desconto
+desconto = Pedido.calcular_desconto(pedido.valor)
+
+# Valor final
+valor_final = pedido.valor - desconto
+
+# Exibindo resultados
+print(f"Valor do pedido: R$ {pedido.valor:.2f}")
+print(f"Desconto: R$ {desconto:.2f}")
+print(f"Valor final: R$ {valor_final:.2f}")
